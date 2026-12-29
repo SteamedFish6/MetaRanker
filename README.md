@@ -2,6 +2,21 @@
 A Computational Pipeline for Ranking Resistome Risk of Metagenomic Samples
 =======
 
+What's new in MetaRanker v0.2 (2026/12/29):
+
+MetaRanker now can be used as
+ - contigs scanner: `--mode contigs-only`, output includes ARG/MGE/VF identification result, and CoocurScore
+ - reads ARG/MGE/VF quantification tool: `--mode reads-only`, output includes ARG/MGE/VF abundance, and RiskModule
+
+Other changes
+ - Added CoocurScore calculation method `distance`, for considering the distance between diferent type of REs in each contig
+ - Added Samtools parameter (samtools view -q 1 -f 2) to retain uniquely mapped and correctly aligned reads
+ - Updated ARG/MGE/VF key storage formar and output format
+ - Updated database sequence and metadata, added ICE-type MGEs from [ICEberg3](https://tool2-mml.sjtu.edu.cn/ICEberg3/)
+ - Third-party software path can be set in MetaRanker.py
+
+
+
 Workflow:
 ---------------
 ![workflow](https://github.com/user-attachments/assets/cf0857a3-d198-4af2-9dcd-b997a4d09697)
@@ -167,9 +182,9 @@ In output directory, result files should be:
 > 
 > After concatenating `RiskStat_*.tsv` of samples, a 3D hazard space plot can be produced with `/PlottingScripts/fig4/ThreeDHazardSpace.py` in MetaRanker-utils.
 
-Publications
+Publication
 ---------------
-This project was not published yet —— but you can still have a try on your metagenomic sequencing data.
+[Guo Z, Xiao Y, Zhao J, Tang Z, Lin Y, Yang K. 2026. MetaRanker: precise profiling of antibiotic resistome risk in metagenomes by integrating abundance and genetic co-occurrence. Appl Environ Microbiol92:e02422-25.](https://doi.org/10.1128/aem.02422-25)
 
 License
 ---------------
